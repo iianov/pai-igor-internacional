@@ -8,7 +8,7 @@ out = root / "dist"
 if out.exists():
     rmtree(out)
 out.mkdir()
-for name in ("assets", "amarracao-amorosa", "consultas-espirituais", "trabalhos-espirituais"):
+for name in ("assets", "amarracao-amorosa", "consultas-espirituais", "trabalhos-espirituais", "privacidade"):
     copytree(root / name, out / name)
 for name in ("index.html", "robots.txt", "sitemap.xml", "_headers", "_redirects", "404.html"):
     if (root / name).is_file():
