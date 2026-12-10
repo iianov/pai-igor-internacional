@@ -1,4 +1,4 @@
-/* Consent preparation. No Google tag is loaded by this file. */
+/* Basic Consent Mode: the container loads only after an enabled purpose is accepted. */
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
@@ -13,10 +13,12 @@ const panel=document.querySelector('#privacy-panel');
 const settings=document.querySelector('#privacy-settings');
 const analytics=document.querySelector('#privacy-analytics');
 const ads=document.querySelector('#privacy-ads');
-function apply(){window.gtag('consent','update',{analytics_storage:active.analytics&&record?.analytics?'granted':'denied',ad_storage:active.ads&&record?.ads?'granted':'denied',ad_user_data:active.ads&&record?.ads?'granted':'denied',ad_personalization:'denied'});}
+let loaded=false;
+function apply(){const a=!!(active.analytics&&record?.analytics),b=!!(active.ads&&record?.ads);window.gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:b?'granted':'denied',ad_user_data:b?'granted':'denied',ad_personalization:'denied'});window.paiIgorMeasurementAllowed=a||b;if((a||b)&&!loaded){loaded=true;window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id=GTM-PK7S4B27';document.head.appendChild(script);}}
+
 function openPanel(custom=false){if(!panel)return;panel.hidden=false;settings.hidden=!custom;analytics.checked=!!record?.analytics;ads.checked=!!record?.ads;analytics.disabled=!active.analytics;ads.disabled=!active.ads;document.body.classList.add('privacy-open');}
 function closePanel(){panel.hidden=true;document.body.classList.remove('privacy-open');}
-function save(a,b){record={analytics:active.analytics&&a,ads:active.ads&&b,at:Date.now(),version:1};try{localStorage.setItem(key,JSON.stringify(record))}catch{}apply();closePanel();}
+function save(a,b){record={analytics:active.analytics&&a,ads:active.ads&&b,at:Date.now(),version:1};try{localStorage.setItem(key,JSON.stringify(record))}catch{}const wasLoaded=loaded;apply();closePanel();if(wasLoaded)location.reload();}
 apply();
 if(panel){panel.querySelector('[data-privacy="accept"]').addEventListener('click',()=>save(true,true));panel.querySelector('[data-privacy="reject"]').addEventListener('click',()=>save(false,false));panel.querySelector('[data-privacy="custom"]').addEventListener('click',()=>openPanel(true));panel.querySelector('[data-privacy="save"]').addEventListener('click',()=>save(analytics.checked,ads.checked));}
 document.querySelectorAll('[data-privacy-open]').forEach(b=>b.addEventListener('click',()=>openPanel(true)));
