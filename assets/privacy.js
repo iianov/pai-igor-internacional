@@ -24,3 +24,5 @@ if(panel){panel.querySelector('[data-privacy="accept"]').addEventListener('click
 document.querySelectorAll('[data-privacy-open]').forEach(b=>b.addEventListener('click',()=>openPanel(true)));
 if((active.analytics||active.ads)&&!record)openPanel();
 document.querySelectorAll('[data-privacy-open]').forEach(b=>b.hidden=!(active.analytics||active.ads));
+
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&(a.href.indexOf('wa.me/')>-1||a.href.indexOf('api.whatsapp.com')>-1))window.dataLayer.push({event:'whatsapp_click'});});
