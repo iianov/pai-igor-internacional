@@ -5,7 +5,7 @@ const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denie
 window.gtag('consent','default',denied);
 const key='pai_igor_privacy_v1', lifetime=180*86400000;
 // Enable only when the corresponding Google tags and consent checks are configured.
-const active={analyticstrue,ads:true};
+const active={analytics:true,ads:true};
 let record=null;
 try{record=JSON.parse(localStorage.getItem(key)||'null')}catch{}
 if(!record||typeof record.analytics!=='boolean'||typeof record.ads!=='boolean'||!Number.isFinite(record.at)||Date.now()-record.at>lifetime||record.at>Date.now())record=null;
